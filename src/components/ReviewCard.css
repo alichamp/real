@@ -1,0 +1,9 @@
+.review-card { min-height: 205px; padding: 27px 28px 22px; border: 1px solid #e2e3e7; background: #fff; display: flex; flex-direction: column; }
+.review-stars { color: #bdff50; letter-spacing: 4px; font-size: 14px; }
+.review-text { color: #454750; font-size: 15px; line-height: 1.7; margin: 19px 0 23px; }
+.review-author { display: flex; align-items: center; gap: 11px; margin-top: auto; position: relative; }
+.review-avatar { width: 36px; height: 36px; border-radius: 50%; background: #eef0eb; display: grid; place-items: center; color: #282b2f; font-weight: 700; }
+.review-author strong, .review-author span:not(.review-quote) { display: block; font-size: 12px; }
+.review-author span:not(.review-quote) { margin-top: 2px; color: #92949b; font-size: 10px; }
+.review-quote { margin-left: auto; color: #dfe1e4; font-family: Georgia, serif; font-size: 45px; height: 34px; line-height: 1; }
+@media (max-width: 600px) { .review-card { padding: 22px; } }
