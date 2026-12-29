@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import reviewDatabase from '../db.json'
 import './App.css'
 import ReviewCard from './components/ReviewCard.jsx'
 import ReviewModal from './components/ReviewModal.jsx'
@@ -24,7 +25,10 @@ function App() {
         return response.json()
       })
       .then(setReviews)
-      .catch(() => setError('Не удалось подключиться к серверу отзывов. Запустите json-server командой npm run server.'))
+      .catch(() => {
+        setReviews(reviewDatabase.reviews)
+        setError('')
+      })
       .finally(() => setLoading(false))
   }, [])
 
