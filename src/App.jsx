@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage.jsx'
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx'
 import ProjectsPage from './pages/ProjectsPage.jsx'
 import projects from './data/projects.js'
+import InquiryModal from './components/InquiryModal.jsx'
 import ReviewModal from './components/ReviewModal.jsx'
 import './App.css'
 
@@ -15,6 +16,7 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [reviewOpen, setReviewOpen] = useState(false)
+  const [inquiryOpen, setInquiryOpen] = useState(false)
 
   useEffect(() => {
     const syncRoute = () => setRoute(initialRoute())
@@ -63,14 +65,24 @@ function App() {
     setReviewOpen(false)
   }
 
+  async function submitInquiry(inquiry) {
+    const response = await fetch('http://localhost:3001/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...inquiry, date: new Date().toISOString() }),
+    })
+    if (!response.ok) throw new Error('Could not submit inquiry')
+    return response.json()
+  }
+
   const detailSlug = route.startsWith('projects/') ? route.slice('projects/'.length) : ''
   const detailProject = projects.find((project) => project.slug === detailSlug)
   const page = detailSlug
     ? detailProject
-      ? <ProjectDetailPage project={detailProject} />
+      ? <ProjectDetailPage project={detailProject} onOpenInquiry={() => setInquiryOpen(true)} />
       : <ProjectsPage />
     : route === 'projects'
-      ? <ProjectsPage />
+      ? <ProjectsPage onOpenInquiry={() => setInquiryOpen(true)} />
       : route === 'about'
         ? <AboutPage reviews={reviews} loading={loading} error={error} onOpenReview={() => setReviewOpen(true)} />
         : <HomePage />
@@ -83,7 +95,7 @@ function App() {
         <a href="#projects">Проекты</a>
         <a href="#about">О нас</a>
       </nav>
-      <a className="header-contact" href="mailto:hello@nova.digital">Обсудить проект <span>↗</span></a>
+      <button className="header-contact" type="button" onClick={() => setInquiryOpen(true)}>Обсудить проект <span>↗</span></button>
     </header>
     {page}
     <footer className="footer">
@@ -92,6 +104,7 @@ function App() {
       <a href="mailto:hello@nova.digital">hello@nova.digital</a>
     </footer>
     {reviewOpen && <ReviewModal onClose={() => setReviewOpen(false)} onSubmit={submitReview} />}
+    {inquiryOpen && <InquiryModal onClose={() => setInquiryOpen(false)} onSubmit={submitInquiry} />}
   </>
 }
 

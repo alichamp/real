@@ -1,0 +1,5 @@
+.inquiry-modal { max-height: calc(100vh - 40px); overflow-y: auto; }
+.inquiry-success { padding-top: 10px; }
+.inquiry-success h2 { margin-top: 16px; }
+.header-contact { border: 0; padding: 0; background: transparent; font-family: inherit; cursor: pointer; }
+.header-contact:hover { color: #222; }
