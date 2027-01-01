@@ -14,7 +14,7 @@ function ReviewModal({ onClose, onSubmit }) {
     setError('')
     setSending(true)
     try { await onSubmit({ name: name.trim(), text: text.trim() }) }
-    catch { setError('Не получилось отправить отзыв. Проверьте, запущен ли json-server.') }
+    catch (submitError) { setError(submitError.message || 'Не удалось отправить отзыв.') }
     finally { setSending(false) }
   }
 

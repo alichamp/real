@@ -6,6 +6,7 @@ import ProjectsPage from './pages/ProjectsPage.jsx'
 import projects from './data/projects.js'
 import InquiryModal from './components/InquiryModal.jsx'
 import ReviewModal from './components/ReviewModal.jsx'
+import { createInquiry, createReview, getReviews } from './lib/dataApi.js'
 import './App.css'
 
 const initialRoute = () => window.location.hash.slice(1) || 'home'
@@ -32,9 +33,7 @@ function App() {
     let active = true
     async function loadReviews() {
       try {
-        const response = await fetch('http://localhost:3001/reviews')
-        if (!response.ok) throw new Error('Reviews server unavailable')
-        const data = await response.json()
+        const data = await getReviews()
         if (active) setReviews(data)
       } catch {
         try {
@@ -54,25 +53,13 @@ function App() {
   }, [])
 
   async function submitReview(review) {
-    const response = await fetch('http://localhost:3001/reviews', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...review, date: new Date().toISOString() }),
-    })
-    if (!response.ok) throw new Error('Could not submit review')
-    const created = await response.json()
+    const created = await createReview(review)
     setReviews((current) => [created, ...current])
     setReviewOpen(false)
   }
 
   async function submitInquiry(inquiry) {
-    const response = await fetch('http://localhost:3001/inquiries', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...inquiry, date: new Date().toISOString() }),
-    })
-    if (!response.ok) throw new Error('Could not submit inquiry')
-    return response.json()
+    return createInquiry(inquiry)
   }
 
   const detailSlug = route.startsWith('projects/') ? route.slice('projects/'.length) : ''

@@ -19,8 +19,8 @@ function InquiryModal({ onClose, onSubmit }) {
     try {
       await onSubmit({ name: name.trim(), contact: contact.trim(), text: text.trim() })
       setSent(true)
-    } catch {
-      setError('Не удалось сохранить заявку. Проверьте, запущен ли json-server.')
+    } catch (submitError) {
+      setError(submitError.message || 'Не удалось сохранить заявку.')
     } finally {
       setSending(false)
     }
